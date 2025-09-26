@@ -1,0 +1,137 @@
+# 具身智能数据管理系统配置文件
+
+# 存储配置
+storage:
+  # Redis配置（热数据缓存）
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    ttl: 3600  # 1小时
+    
+  # ClickHouse配置（元数据和索引）
+  clickhouse:
+    host: "localhost"
+    port: 8123
+    database: "embodied_ai"
+    
+  # MinIO配置（冷数据存储）
+  minio:
+    endpoint: "localhost:9000"
+    access_key: "minioadmin"
+    secret_key: "minioadmin"
+    bucket: "embodied-ai-data"
+    
+  # 存储策略
+  hot_data_ttl: 604800  # 7天（秒）
+  compression_level: 6
+  chunk_size: 1048576  # 1MB
+
+# 标签配置
+labeling:
+  # ClickHouse配置
+  clickhouse:
+    host: "localhost"
+    port: 8123
+    database: "embodied_ai"
+    
+  # Elasticsearch配置
+  elasticsearch:
+    host: "localhost:9200"
+    auth: null  # 如果需要认证，格式: ["username", "password"]
+    
+  # 自动标签配置
+  auto_labeling:
+    enabled: true
+    confidence_threshold: 0.7
+    batch_size: 100
+
+# 检索配置
+retrieval:
+  # Elasticsearch配置
+  elasticsearch:
+    host: "localhost:9200"
+    auth: null
+    
+  # ClickHouse配置
+  clickhouse:
+    host: "localhost"
+    port: 8123
+    database: "embodied_ai"
+    
+  # 缓存配置
+  cache_ttl: 300  # 5分钟
+
+# 数据采集配置
+collection:
+  # 默认采集参数
+  default_fps: 30
+  default_resolution:
+    rgb: [1920, 1080]
+    depth: [640, 480]
+    
+  # 压缩配置
+  compression:
+    enabled: true
+    quality: 85
+    algorithm: "lz4"
+    
+  # 缓冲区配置
+  buffer:
+    size: 1000
+    flush_interval: 10  # 秒
+
+# 数据提取配置
+extraction:
+  # 支持的数据格式
+  supported_formats: ["hdf5", "zarr", "numpy", "json"]
+  
+  # 并行处理配置
+  parallel:
+    enabled: true
+    max_workers: 4
+    
+  # 输出配置
+  output:
+    base_path: "./extracted_data"
+    create_subdirs: true
+
+# 监控配置
+monitoring:
+  # 日志配置
+  logging:
+    level: "INFO"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    file: "./logs/embodied_ai_data.log"
+    
+  # 指标配置
+  metrics:
+    enabled: true
+    port: 9090
+    path: "/metrics"
+    
+  # 健康检查
+  health_check:
+    enabled: true
+    port: 8080
+    path: "/health"
+
+# 安全配置
+security:
+  # 认证配置
+  auth:
+    enabled: false
+    secret_key: "your-secret-key-here"
+    token_expiry: 3600  # 1小时
+    
+  # 访问控制
+  access_control:
+    enabled: false
+    allowed_ips: []
+    blocked_ips: []
+    
+  # 数据加密
+  encryption:
+    enabled: false
+    algorithm: "AES-256-GCM"
+    key_file: "./keys/encryption.key"
